@@ -7,9 +7,9 @@ jobs:
     name: Check Python coding norms
 
     steps:
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - name: Install (upgrade) python dependencies (pycodestyle)
         run: |
           pip install --upgrade pip

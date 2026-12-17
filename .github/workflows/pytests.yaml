@@ -3,7 +3,7 @@ on: [push, pull_request]
 
 jobs:
   run_pytests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Install wxflow and run tests with pytests
     strategy:
       matrix:
@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
 

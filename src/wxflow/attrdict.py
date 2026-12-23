@@ -40,8 +40,8 @@ class AttrDict(dict):
             self[name] = value
 
     def __setitem__(self, name, value):
-        isFrozen = (hasattr(self, '__frozen') and
-                    object.__getattribute__(self, '__frozen'))
+        # '__frozen' is not set when a copy is being created without __init__
+        isFrozen = self.__dict__.get('__frozen', False)
         if isFrozen and name not in super(AttrDict, self).keys():
             raise KeyError(name)
         if isinstance(value, dict):
@@ -79,8 +79,6 @@ class AttrDict(dict):
         return self.__getitem__(item)
 
     def __missing__(self, name):
-        if object.__getattribute__(self, '__frozen'):
-            raise KeyError(name)
         raise KeyError(name)
 
     def __delattr__(self, name):
